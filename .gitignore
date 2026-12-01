@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+!.env.example
+agent/.env
+**/zoo-code-settings.json
+**/roo-code-settings*.json
+**/mcp_settings.json
+.vscode-settings/
+.claude/settings.local.json
+
+# Runtime data (never commit or copy between projects)
+qdrant_data/
+ollama_data/
+logs/
+brain-export/
+.gitnexus/
+.codemap/
+
+# Build
+**/node_modules/
+**/dist/
+**/*.js.map
+**/__pycache__/
+
+# Review inboxes
+docs/adr/_inbox/

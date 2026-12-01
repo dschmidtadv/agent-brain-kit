@@ -1,0 +1,17 @@
+name: leak-scan
+on: [push, pull_request]
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # LEAK_MARKERS: repository secret, one regex per line, for org or client content
+      # that must never land in this repo. Keeping it in a secret means the patterns
+      # themselves (account IDs, client names) are not published.
+      - name: Scan for client, org, and secret content
+        env:
+          LEAK_MARKERS: ${{ secrets.LEAK_MARKERS }}
+        run: python3 scripts/brain/leak_scan.py .
